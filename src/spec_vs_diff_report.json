@@ -1,0 +1,33 @@
+{
+  "kind": "spec_vs_diff_report",
+  "version": "1.0",
+  "generatedAt": "2026-02-05T16:55:06.287Z",
+  "summary": "REQ-1 and REQ-2 appear implemented via a shared-layout header top safe-area padding utility (`pt-safe`) applied in `frontend/src/App.tsx` and defined in `frontend/src/index.css`. REQ-3 (build + redeploy) cannot be verified from code diffs alone. The diff includes backend changes not requested for this UI-only safe-area fix.",
+  "missing_requirements": [
+    {
+      "id": "REQ-3",
+      "requirement": "Ensure the updated build succeeds and redeploy the app with the top safe-area padding fix included.",
+      "reason": "The diff shows code changes but provides no evidence of a successful build or redeployment (no CI logs, release artifacts, or deployment configuration changes shown).",
+      "evidence": [
+        "<file-diff> (no build/deploy evidence provided)"
+      ]
+    }
+  ],
+  "hallucinated_features": [
+    {
+      "description": "Backend actor implementation changes unrelated to the requested iOS safe-area padding UI fix.",
+      "reason": "BuildRequest is strictly about a frontend top safe-area padding fix; modifying backend code is not requested and risks violating the 'no redesign / minimal change' intent.",
+      "evidence": [
+        "backend/main.mo"
+      ]
+    }
+  ],
+  "confidence": 0.74,
+  "changed_files": [
+    "backend/main.mo",
+    "frontend-file-summaries.txt",
+    "frontend/src/App.tsx",
+    "frontend/src/index.css",
+    "project_state.json"
+  ]
+}

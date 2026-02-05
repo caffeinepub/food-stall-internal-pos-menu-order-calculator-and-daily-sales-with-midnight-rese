@@ -1,0 +1,61 @@
+{
+  "kind": "feature_evidence_report",
+  "features": [
+    {
+      "featureId": "feature-add-top-safe-area-padding-so-the-in-app-header-saycheese-title-subtitle-is-not-overlapped-by-the-phone-status-bar-notch-in-ios-standalone-pwa-and-mobile-browsers",
+      "featureTitle": "Add top safe-area padding so the in-app header (SAYCHEESE title + subtitle) is not overlapped by the phone status bar/notch in iOS standalone/PWA and mobile browsers.",
+      "files": [
+        "frontend/src/App.tsx",
+        "frontend/src/index.css"
+      ],
+      "components": [
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-1"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-implement-the-safe-area-padding-in-a-way-that-is-consistent-across-pages-tabs-by-applying-it-at-the-shared-layout-level-the-container-that-wraps-the-header-without-modifying-any-immutable-paths",
+      "featureTitle": "Implement the safe-area padding in a way that is consistent across pages/tabs by applying it at the shared layout level (the container that wraps the header), without modifying any immutable paths.",
+      "files": [
+        "frontend/src/App.tsx"
+      ],
+      "components": [
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-2"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-ensure-the-updated-build-succeeds-and-redeploy-the-app-with-the-top-safe-area-padding-fix-included",
+      "featureTitle": "Ensure the updated build succeeds and redeploy the app with the top safe-area padding fix included.",
+      "files": [
+        "frontend/src/App.tsx",
+        "frontend/src/index.css"
+      ],
+      "components": [
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-3"
+      ],
+      "confidence": "high"
+    }
+  ]
+}

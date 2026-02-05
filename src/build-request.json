@@ -1,0 +1,85 @@
+{
+  "kind": "build_request",
+  "title": "Fix iOS status-bar overlap by adding top safe-area padding",
+  "priority": "high",
+  "requirements": [
+    {
+      "id": "REQ-1",
+      "text": "Add top safe-area padding so the in-app header (SAYCHEESE title + subtitle) is not overlapped by the phone status bar/notch in iOS standalone/PWA and mobile browsers.",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "recent-messages"
+        ],
+        "quotes": [
+          "The app is slightly being hidden on from top overlapping",
+          "safe areapadding",
+          "top",
+          "Yes"
+        ]
+      },
+      "acceptanceCriteria": [
+        "On iPhone-like viewports (including PWA standalone), the header text is fully visible and not clipped under the status bar/notch.",
+        "Only top safe-area padding is applied (no added bottom safe-area padding changes).",
+        "On devices/browsers without safe-area insets, the layout spacing remains visually unchanged from current behavior (no extra blank space beyond existing padding)."
+      ]
+    },
+    {
+      "id": "REQ-2",
+      "text": "Implement the safe-area padding in a way that is consistent across pages/tabs by applying it at the shared layout level (the container that wraps the header), without modifying any immutable paths.",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "recent-messages"
+        ],
+        "quotes": [
+          "apply safe‑area padding to the top only"
+        ]
+      },
+      "acceptanceCriteria": [
+        "The fix is applied in the shared layout (e.g., the header wrapper in frontend/src/App.tsx) so it works across Order/Menu/Sales tabs.",
+        "No changes are made to files under frontend/src/hooks/* (immutable paths) or frontend/src/components/ui (read-only UI component sources)."
+      ]
+    },
+    {
+      "id": "REQ-3",
+      "text": "Ensure the updated build succeeds and redeploy the app with the top safe-area padding fix included.",
+      "target": "unknown",
+      "source": {
+        "messageIds": [
+          "recent-messages"
+        ],
+        "quotes": [
+          "❌ App generation failed",
+          "Great — I’ll apply the top safe‑area padding fix and redeploy your app now."
+        ]
+      },
+      "acceptanceCriteria": [
+        "The app builds successfully without errors.",
+        "The deployed version includes the top safe-area padding fix and resolves the overlap shown in the provided screenshot (IMG_2708.png)."
+      ]
+    }
+  ],
+  "constraints": [
+    "Frontend immutable paths must not be edited: frontend/src/hooks/useInternetIdentity.ts, frontend/src/hooks/useInternetIdentity.tsx, frontend/src/hooks/useActor.ts, frontend/src/main.tsx, frontend/src/components/ui/*.",
+    "Backend must remain single-actor (no new backend services)."
+  ],
+  "nonGoals": [
+    "Do not redesign the app UI beyond what is necessary to prevent header/status-bar overlap.",
+    "Do not add bottom safe-area padding or change footer positioning unless required to satisfy the top safe-area fix."
+  ],
+  "imageRequirements": {
+    "required": [],
+    "edits": []
+  },
+  "userProfileUpdate": {
+    "goalsToAdd": [],
+    "goalsToRemove": [],
+    "preferencesToAdd": [],
+    "preferencesToRemove": [],
+    "miscToAdd": [],
+    "miscToRemove": [],
+    "fieldsToSet": {},
+    "fieldsToDelete": []
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "frontend/src/App.tsx": "Main application shell with ActorProvider, tabbed navigation between Order, Menu, and Sales screens, updated header branding to \"SAYCHEESE\", Midnight-themed dark UI, and top safe-area padding to prevent iOS status bar overlap.",
+  "frontend/src/lib/utils.ts": "Utility function for merging Tailwind CSS class names using clsx and tailwind-merge.",
+  "frontend/src/hooks/useQueries.ts": "React Query hooks for backend operations using ActorContext for stable actor access, with added retry logic, staleTime configuration, and identity-keyed query keys to prevent infinite loading.",
+  "frontend/src/lib/formatCurrency.ts": "Currency formatting utility that formats numbers as INR (₹) using the en-IN locale with proper decimal places.",
+  "frontend/src/lib/formatDate.ts": "Date and time formatting utilities for displaying timestamps and day keys in English locale format.",
+  "frontend/src/features/orders/OrderScreen.tsx": "Order-taking interface with menu display, cart management, error handling with English error messages, and a Retry button for failed menu loads.",
+  "frontend/src/features/menu/MenuManagementScreen.tsx": "Menu management interface with table view, add/edit/delete actions, error handling with English error messages, and a Retry button for failed menu loads.",
+  "frontend/src/features/menu/MenuItemDialog.tsx": "Dialog component for adding new menu items or editing existing ones with validation for name and price fields, displaying price in INR (₹).",
+  "frontend/src/features/sales/SalesDashboardScreen.tsx": "Sales dashboard displaying today's sales summary with an always-visible itemized orders list, and historical sales with inline day sections showing all orders and their items without requiring clicks or dialogs.",
+  "frontend/src/index.css": "Global styles with customized OKLCH color tokens for a high-contrast Midnight dark theme with blue-tinted primary colors, and a pt-safe utility class for iOS safe-area-inset-top support.",
+  "frontend/index.html": "HTML entry point with PWA manifest link, iOS-specific meta tags for standalone fullscreen mode, and SAYCHEESE branding with updated icon references.",
+  "frontend/src/main.tsx": "Application entry point with React Query, Internet Identity, and Sonner toast providers configured.",
+  "frontend/src/contexts/ActorContext.tsx": "Context provider that centralizes actor initialization and provides a stable actor instance and identity key to prevent cascading query invalidations and refetch loops.",
+  "frontend/public/manifest.webmanifest": "Web app manifest configured for SAYCHEESE with standalone display mode, proper icons, and theme colors for iOS PWA installation.",
+  "frontend/src/features/sales/components/OrderItemizedCard.tsx": "Reusable card component that displays a single order with order number, timestamp, total in INR, and an always-visible itemized list of menu items with quantities and prices.",
+  "frontend/src/features/sales/components/SalesDaySection.tsx": "Component that renders a historical sales day section with day summary (date, total sales, order count) and an inline list of all orders for that day using OrderItemizedCard."
+}

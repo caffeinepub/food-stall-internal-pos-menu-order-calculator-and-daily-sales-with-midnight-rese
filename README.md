@@ -1,2 +1,3 @@
-# food-stall-internal-pos-menu-order-calculator-and-daily-sales-with-midnight-rese
-Exported from Caffeine project: SAYCHEESE
+## 
+
+To run app build and run docker image: `docker build -t app . docker run -it --network host app`

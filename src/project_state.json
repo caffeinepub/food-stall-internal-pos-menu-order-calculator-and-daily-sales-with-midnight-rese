@@ -1,0 +1,48 @@
+{
+  "schemaVersion": "1.0.0",
+  "projectStateVersion": 3,
+  "summary": "Deployed SAYCHEESE app on Internet Computer; currently addressing a UI overlap issue where the header/logo is hidden under the phone status bar by applying top safe-area padding.",
+  "architectural_notes": [],
+  "known_issues": [
+    "App generation/build failed when attempting to apply the top safe-area padding fix; needs retry/redeploy."
+  ],
+  "isFixRequest": true,
+  "existing_features": [
+    {
+      "id": "feature-add-top-safe-area-padding-so-the-in-app-header-saycheese-title-subtitle-is-not-overlapped-by-the-phone-status-bar-notch-in-ios-standalone-pwa-and-mobile-browsers",
+      "title": "Add top safe-area padding so the in-app header (SAYCHEESE title + subtitle) is not overlapped by the phone status bar/notch in iOS standalone/PWA and mobile browsers.",
+      "reqIds": [
+        "REQ-1"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-implement-the-safe-area-padding-in-a-way-that-is-consistent-across-pages-tabs-by-applying-it-at-the-shared-layout-level-the-container-that-wraps-the-header-without-modifying-any-immutable-paths",
+      "title": "Implement the safe-area padding in a way that is consistent across pages/tabs by applying it at the shared layout level (the container that wraps the header), without modifying any immutable paths.",
+      "reqIds": [
+        "REQ-2"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-ensure-the-updated-build-succeeds-and-redeploy-the-app-with-the-top-safe-area-padding-fix-included",
+      "title": "Ensure the updated build succeeds and redeploy the app with the top safe-area padding fix included.",
+      "reqIds": [
+        "REQ-3"
+      ],
+      "version": 1
+    }
+  ],
+  "new_feature_requests": [
+    {
+      "id": "AR-1",
+      "summary": "Apply top safe-area padding so the header/logo no longer overlaps the phone status bar (fix top overlap issue).",
+      "reqIds": [],
+      "status": "in_progress"
+    }
+  ],
+  "gameProjectType": "none",
+  "projectName": "SAYCHEESE",
+  "clarification_mode": "instant",
+  "clarification_rounds": 0
+}

@@ -1,0 +1,63 @@
+{
+  "kind": "implementation_plan",
+  "version": "1.0",
+  "title": "Add iOS top safe-area padding to prevent header/status-bar overlap",
+  "requirements": [
+    {
+      "id": "REQ-1",
+      "summary": "Add top safe-area padding so the header title/subtitle is not overlapped by iOS status bar/notch in PWA/mobile browsers.",
+      "acceptanceCriteria": [
+        "On iPhone-like viewports (including PWA standalone), the header text is fully visible and not clipped under the status bar/notch.",
+        "Only top safe-area padding is applied (no added bottom safe-area padding changes).",
+        "On devices/browsers without safe-area insets, the layout spacing remains visually unchanged from current behavior (no extra blank space beyond existing padding)."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/index.css",
+          "operation": "modify",
+          "description": "Introduce a global CSS variable for top safe-area inset (using env(safe-area-inset-top, 0px)) and, if helpful, a small utility pattern to compose existing top padding with the safe-area inset while leaving non-iOS spacing unchanged."
+        },
+        {
+          "path": "frontend/src/App.tsx",
+          "operation": "modify",
+          "description": "Update the header's inner container padding so its top padding becomes (existing top padding + top safe-area inset), while keeping the existing bottom padding unchanged and avoiding any bottom safe-area changes."
+        }
+      ]
+    },
+    {
+      "id": "REQ-2",
+      "summary": "Apply the safe-area fix at the shared layout level so it consistently affects all tabs/pages without editing immutable/read-only paths.",
+      "acceptanceCriteria": [
+        "The fix is applied in the shared layout (e.g., the header wrapper in frontend/src/App.tsx) so it works across Order/Menu/Sales tabs.",
+        "No changes are made to files under frontend/src/hooks/* (immutable paths) or frontend/src/components/ui (read-only UI component sources)."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/App.tsx",
+          "operation": "modify",
+          "description": "Implement the top safe-area padding adjustment in the shared header wrapper/container used across Order/Menu/Sales, ensuring no edits are made to frontend/src/hooks/* or frontend/src/components/ui/*."
+        }
+      ]
+    },
+    {
+      "id": "REQ-3",
+      "summary": "Ensure the app builds successfully with the safe-area fix included and is ready for redeployment.",
+      "acceptanceCriteria": [
+        "The app builds successfully without errors.",
+        "The deployed version includes the top safe-area padding fix and resolves the overlap shown in the provided screenshot (IMG_2708.png)."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/App.tsx",
+          "operation": "modify",
+          "description": "Verify the safe-area padding change does not introduce TypeScript/React build issues and remains compatible with the current layout and Tailwind usage."
+        },
+        {
+          "path": "frontend/src/index.css",
+          "operation": "modify",
+          "description": "Confirm global safe-area CSS additions compile cleanly with the existing Tailwind layers and do not change non-iOS layout spacing."
+        }
+      ]
+    }
+  ]
+}
